@@ -443,7 +443,7 @@ html, body {
 }
 
 .contact-pill[href^="mailto:"] svg { color: #ea4335; }
-.contact-pill[href^="tel:"] svg { color: #059669; }
+.contact-pill[href*="wa.me"] svg { color: #25d366; }
 .contact-pill[href*="github.com"] svg { color: #181717; }
 .contact-pill[href*="linkedin.com"] svg { color: #0a66c2; }
 
