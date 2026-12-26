@@ -1,13 +1,196 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Harshit Gujarathi — Software Developer Portfolio" />
-    <title>Harshit Gujarathi — Software Developer</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
+  <title>Harshit Gujarathi — Software Developer &amp; E-Commerce Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <!-- Transparent DOM Homography Layer (selectable text + real hit areas) -->
+  <div id="domLayer" aria-hidden="false">
+    <div id="panelDom">
+      <div class="eyebrow">SOFTWARE DEVELOPER · E-COMMERCE ARCHITECT</div>
+      <h1 class="headline">Building software<br />that scales.</h1>
+      <p class="sub">
+        2.4+ years architecting data-driven e-commerce platforms, CRM pipelines,<br />
+        and behavioural analytics systems.
+      </p>
+      <div class="cta-row">
+        <button id="openBtn" class="pill-btn" type="button">Explore work</button>
+        <button id="paperBtn" class="link-btn" type="button">Read experience →</button>
+      </div>
+      <div class="foot-left">© Harshit Gujarathi</div>
+      <div class="foot-right">React · Node.js · Python · Shopify</div>
+    </div>
+  </div>
+
+  <!-- Nav Hit Areas -->
+  <div id="navDom">
+    <div class="nav-brand">
+      <span class="nav-mark">HG</span>
+      <span class="nav-name">Harshit Gujarathi</span>
+    </div>
+    <div class="nav-links">
+      <a href="#experience" class="nav-link" data-action="shatter">Experience</a>
+      <a href="#services" class="nav-link" data-action="shatter">Services</a>
+      <a href="#skills" class="nav-link" data-action="shatter">Skills</a>
+    </div>
+    <a href="mailto:harshitguju20@gmail.com" class="nav-sign">Contact</a>
+  </div>
+
+  <!-- Power-On Boot Animation Overlay -->
+  <div id="powerOnScreen" aria-hidden="true">
+    <div class="power-box">
+      <div class="switch-board">
+        <span class="switch-led"></span>
+        <span class="switch-label">MASTER SWITCH · ON</span>
+      </div>
+      <div class="power-devices">
+        <div class="power-dev dev-laptop">
+          <div class="dev-screen">
+            <div class="mini-ui">
+              <div class="mini-nav"><span>HG</span><span>10 Services</span></div>
+              <div class="mini-hero">Harshit Gujarathi</div>
+              <div class="mini-cards"><div>Denec</div><div>Clinderma</div><div>Ardra</div></div>
+            </div>
+            <span class="dev-load"></span>
+          </div>
+          <div class="dev-base"></div>
+          <small>Laptop</small>
+        </div>
+        <div class="power-dev dev-tablet">
+          <div class="dev-screen">
+            <div class="mini-ui">
+              <div class="mini-nav"><span>HG</span></div>
+              <div class="mini-hero">Full Profile</div>
+              <div class="mini-cards"><div>Skills</div><div>Contact</div></div>
+            </div>
+            <span class="dev-load"></span>
+          </div>
+          <small>Tablet</small>
+        </div>
+        <div class="power-dev dev-mobile">
+          <div class="dev-notch"></div>
+          <div class="dev-screen">
+            <div class="mini-ui">
+              <div class="mini-hero">HG</div>
+              <div class="mini-pill">4 LPA/mo</div>
+              <div class="mini-pill">5 LPA</div>
+            </div>
+            <span class="dev-load"></span>
+          </div>
+          <small>Mobile</small>
+        </div>
+      </div>
+      <div class="power-text">All Devices Booting · System Online</div>
+      <div class="power-bar"><span id="powerFill"></span></div>
+    </div>
+  </div>
+
+  <!-- Second View: Full Portfolio & Five Pillars (revealed on shatter) -->
+  <section id="paperView" aria-hidden="true">
+    <div class="paper-col" id="paperCol">
+      <h2>Harshit Gujarathi — Full Profile</h2>
+
+      <div class="glass-section device-frame-desktop">
+        <h3>10 Core Services Built (Denec Unified Platform)</h3>
+        <div class="paper-grid">
+          <div class="paper-chip">01 · Internal HR Portal</div>
+          <div class="paper-chip">02 · Recruitment (.zip ranking)</div>
+          <div class="paper-chip">03 · Template &amp; Policy Builder</div>
+          <div class="paper-chip">04 · Inventory &amp; Stock</div>
+          <div class="paper-chip">05 · Vendor Billing</div>
+          <div class="paper-chip">06 · Payment Gateway Ledger</div>
+          <div class="paper-chip">07 · CRM &amp; B2B Pipeline</div>
+          <div class="paper-chip">08 · Meeting Summary (.vtt/.txt)</div>
+          <div class="paper-chip">09 · Shipment &amp; Returns</div>
+          <div class="paper-chip">10 · Refer &amp; Earn Wallet</div>
+        </div>
+      </div>
+
+      <div class="glass-section device-frame-mobile">
+        <h3>Experience</h3>
+        <p><strong>Denec Corporation (Sept 2026 – Present)</strong> — Software Engineer Ecommerce (<a href="https://nomaya.in/" target="_blank" rel="noopener">nomaya.in</a>, <a href="https://ertes.in/" target="_blank" rel="noopener">ertes.in</a>, <a href="https://obzac.in/" target="_blank" rel="noopener">obzac.in</a>). Led 5+ engineers, conducted 40+ technical interviews, and built the 10-service unified RBAC platform, cutting team dependency by ~40%.</p>
+        <p><strong>Clinderma (Dec 2024 – July 2026)</strong> — Software Developer (<a href="https://www.theclinderma.com/" target="_blank" rel="noopener">theclinderma.com</a>). Built a personalised skincare recommendation algorithm, integrated Zoho CRM automation (4 LPA/month additional revenue), developed a Google Apps Script drop-off pipeline, managed 1,000+ Zoho Inventory records, and executed technical SEO.</p>
+        <p><strong>Ardra Craft</strong> — Secondary Brand Initiative (<a href="https://www.ardracraft.com/" target="_blank" rel="noopener">ardracraft.com</a>). Architected a mobile-first Shopify store from scratch with a custom sizing + checkout flow (5 LPA ops savings), 100+ SKU dynamic pricing engine, and unified Add-to-Cart.</p>
+      </div>
+
+      <div class="glass-section device-frame-mobile">
+        <h3>Technical Skills</h3>
+        <p><strong>Languages &amp; Frameworks</strong> — JavaScript (ES6+), TypeScript, Python, Java · React.js, Bootstrap, Node.js, Spring Boot.</p>
+        <p><strong>Databases &amp; Platforms</strong> — MySQL, SQL Server, SQLite, PostgreSQL · Git, GitHub, Postman, VS Code, Shopify, Zoho CRM, Zoho Inventory, Google Apps Script · REST APIs, JSON, Component-Based Architecture, Responsive Web Design, CRM Automation.</p>
+      </div>
+
+      <div class="glass-section device-frame-tablet">
+        <h3>Education</h3>
+        <p><strong>S.V.K.M IOT Dhule (DBATU)</strong> — B.Tech in Information Technology · Performance: <strong>Distinction</strong> · Year: <strong>2024</strong>.</p>
+      </div>
+
+      <div class="glass-section device-frame-medikit" id="contactBox">
+        <div class="medikit-lid" aria-hidden="true">
+          <span class="medikit-lid-cross">+</span>
+          <span>FIRST AID · MEDIKIT</span>
+        </div>
+        <div class="medikit-cross" aria-hidden="true">+</div>
+        <div class="bandage-wrap" aria-hidden="true">🩹</div>
+        <h3>Contact</h3>
+        <div class="contact-links-row">
+          <a href="mailto:harshitguju20@gmail.com" class="contact-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            harshitguju20@gmail.com
+          </a>
+          <a href="tel:+919561121026" class="contact-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 9561121026
+          </a>
+          <a href="https://github.com/HarshitGujarathi" target="_blank" rel="noopener" class="contact-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/HarshitGujarathi" target="_blank" rel="noopener" class="contact-pill">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <button id="bandageBtn" class="bandage-btn" type="button">
+          <span class="bandage-strip"></span>
+          <span class="bandage-text">🩹 Apply Bandage — Stop all blood</span>
+        </button>
+      </div>
+    </div>
+    <button id="backBtn" type="button">← Back</button>
+  </section>
+
+  <!-- Static Fallback for Reduced Motion / No WebGL -->
+  <noscript>
+    <div class="static-fallback">
+      <h1>Harshit Gujarathi — Building software that scales.</h1>
+      <p>2.4+ years architecting data-driven e-commerce platforms, CRM pipelines, and behavioural analytics systems.</p>
+    </div>
+  </noscript>
+
+  <!-- Scroll-Scrubbed Transparent Blood Video Overlay -->
+  <div id="bloodLayer" aria-hidden="true">
+    <video id="bloodVideo" src="blood-drip.mp4" muted playsinline preload="auto"></video>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="script.js"></script>
+</body>
 </html>
