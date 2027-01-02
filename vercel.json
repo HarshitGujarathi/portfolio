@@ -1,4 +1,15 @@
 {
-  "buildCommand": "",
-  "outputDirectory": "."
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-7mehwisj1-harshitgujarathis-projects.vercel.app"
+        }
+      ],
+      "destination": "https://portfolio-tau-seven-4pz8mztmlk.vercel.app/$1",
+      "permanent": true
+    }
+  ]
 }
